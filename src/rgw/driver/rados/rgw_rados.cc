@@ -4987,9 +4987,10 @@ int RGWRados::copy_obj_data(RGWObjectCtx& obj_ctx,
 
   auto aio = rgw::make_throttle(cct->_conf->rgw_put_obj_min_window_size, y);
   using namespace rgw::putobj;
+  jspan_context no_trace{false, false};
   AtomicObjectProcessor aoproc(aio.get(), this, dest_bucket_info,
-                                  &dest_placement, dest_bucket_info.owner,
-                                  obj_ctx, dest_obj, olh_epoch, tag, dpp, y, no_trace);
+                               &dest_placement, dest_bucket_info.owner,
+                               obj_ctx, dest_obj, olh_epoch, tag, dpp, y, no_trace);
   rgw::sal::ObjectProcessor &processor { read_filter ? read_filter->get_filter(aoproc, y)
     : static_cast< rgw::sal::ObjectProcessor&>(aoproc)};
   int ret = processor.prepare(y);
