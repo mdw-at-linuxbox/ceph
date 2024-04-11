@@ -5782,10 +5782,12 @@ public:
     const char *if_match, const char *if_nomatch,
     const std::string *user_data,
     rgw_zone_set *zones_trace, bool *canceled,
-    const req_context& rctx)
+    const req_context& rctx,
+    uint32_t flags)
   {
     return next.complete(account_size, etag, mtime, set_mtime, attrs, delete_at,
-                         if_match, if_nomatch, user_data, zones_trace, canceled, rctx);
+                         if_match, if_nomatch, user_data, zones_trace, canceled,
+                         rctx, flags);
   }
 };
 
